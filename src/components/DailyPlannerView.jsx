@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { CalendarDays } from "lucide-react";
+import { CalendarDays } from "./Icons.jsx";
 
 export default function DailyPlannerView() {
   const [tasks, setTasks] = useState([
