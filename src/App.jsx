@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import React,{ useState } from "react";
 import Sidebar from "./components/Sidebar.jsx";
 import DashboardView from "./components/DashboardView.jsx";
 import AqiCheckerView from "./components/AqiCheckerView.jsx";
