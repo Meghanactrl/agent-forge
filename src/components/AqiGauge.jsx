@@ -1,3 +1,4 @@
+import React from "react";
 export default function AqiGauge({ aqi = 42 }) {
   const getStatus = (value) => {
     if (value <= 50) return "Good";
