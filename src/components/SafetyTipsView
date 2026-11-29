@@ -1,0 +1,74 @@
+import React from 'react';
+import { getIndoorAirTips, getAqiCategory } from '../data/aqiEngine.js';
+import { IconHome, IconShield } from './Icons.jsx';
+
+export default function SafetyTipsView({ profile, onNavigate }) {
+  const tipsList = getIndoorAirTips(profile);
+  const category = getAqiCategory(profile.aqi);
+
+  return (
+    <div className="stack-lg">
+      <div className="glass-card">
+        <div className="card-header" style={{ marginBottom: 8 }}>
+          <div className="card-title-group">
+            <div className="card-icon">
+              <IconHome />
+            </div>
+            <div>
+              <h2 className="card-title">Indoor Air Quality & Home Protection Tips</h2>
+              <p className="card-subtitle">
+                Personalized for {profile.city} (AQI {profile.aqi} – {category.label}) • Air Purifier:{' '}
+                <strong>{profile.hasPurifier ? 'Available' : 'Not Available'}</strong>
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            onClick={() => onNavigate('checker')}
+          >
+            Edit Purifier / AQI
+          </button>
+        </div>
+      </div>
+
+      <div className="grid-2">
+        {tipsList.map((section) => (
+          <div key={section.id} className="glass-card interactive">
+            <div className="card-header">
+              <div className="card-title-group">
+                <div className="card-icon">
+                  <IconShield />
+                </div>
+                <h3 className="card-title">{section.title}</h3>
+              </div>
+              <span
+                className="badge"
+                style={{
+                  background: '#ecfdf5',
+                  color: '#047857',
+                  border: '1px solid #a7f3d0',
+                }}
+              >
+                {section.badge}
+              </span>
+            </div>
+
+            <p style={{ fontSize: '0.88rem', lineHeight: 1.55, color: 'var(--text-secondary)', marginBottom: 14 }}>
+              {section.summary}
+            </p>
+
+            <ul className="bullet-list">
+              {section.tips.map((tip, idx) => (
+                <li key={idx}>
+                  <span className="bullet-dot" />
+                  <span>{tip}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
