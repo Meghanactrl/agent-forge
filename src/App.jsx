@@ -3,7 +3,7 @@ import Sidebar from "./components/Sidebar.jsx";
 import DashboardView from "./components/DashboardView.jsx";
 import AqiCheckerView from "./components/AqiCheckerView.jsx";
 import AiAssistantView from "./components/AiAssistantView.jsx";
-import SafetyTipsView from "./components/SafetytipsView.jsx";
+import SafetyTipsView from "./components/SafetyTipsView.jsx";
 import DailyPlannerView from "./components/DailyPlannerView.jsx";
 import AboutView from "./components/AboutView.jsx";
 
